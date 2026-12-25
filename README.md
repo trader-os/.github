@@ -4,13 +4,12 @@ The default issue templates and pull request template for every [trader-os](http
 
 ## Overview
 
-The special `.github` repository of the [trader-os](https://github.com/trader-os) organization. GitHub reads it in one way:
+The special `.github` repository of the [trader-os](https://github.com/trader-os) organization. GitHub reads it in two ways:
 
 - Files under `.github/`, `SECURITY.md` and `SUPPORT.md` are the **defaults** for every repository in the organization that has no files of its own: issue templates, the pull request template, the security policy and the support page.
+- `profile/README.md` is the **organization profile**, shown at the top of https://github.com/trader-os.
 
 **Synced from Moraph Factory.** `.github/ISSUE_TEMPLATE/bug.md`, `work-item.md`, `decision-needed.md` and `.github/pull_request_template.md` are overwritten at each sync by `scripts/org-templates.mjs` in [moraph-com/factory](https://github.com/moraph-com/factory): change them there, not here, or the edit is lost. The issue forms (`epic.yml`, `feature.yml`, `initiative.yml`), `config.yml` and `SECURITY.md` are maintained in this repository.
-
-The organization has no profile yet (`profile/README.md`), so its GitHub page shows only its repositories.
 
 ## Features
 
@@ -21,6 +20,7 @@ The organization has no profile yet (`profile/README.md`), so its GitHub page sh
 - Default pull request template (`.github/pull_request_template.md`).
 - Organization security policy (`SECURITY.md`), the default for every repository without its own.
 - Organization support page (`SUPPORT.md`): the "Get support" link on issue pages, pointing to Moraph support (https://support.moraph.com) and Contact Moraph (https://www.moraph.com/contact). The default for every repository without its own.
+- Organization profile (`profile/README.md`): what trader.os is part of, with links to Moraph, support, contact and vulnerability reporting.
 
 ## Tech stack
 
@@ -37,6 +37,7 @@ Markdown, Markdown issue templates and GitHub issue-form YAML. No build or runti
 .github/ISSUE_TEMPLATE/initiative.yml       Initiative form (type Initiative)
 .github/ISSUE_TEMPLATE/work-item.md         Work item template (type Task); synced from Moraph Factory
 .github/pull_request_template.md            default pull request template; synced from Moraph Factory
+profile/README.md                           organization profile, shown on https://github.com/trader-os
 README.md                                   this file
 SECURITY.md                                 organization security policy (the default for every repository)
 SUPPORT.md                                  organization support page (the default for every repository)
@@ -49,14 +50,14 @@ Prerequisites: write access to `trader-os/.github` and the GitHub CLI (`gh`) or 
 ```sh
 gh repo clone trader-os/.github
 cd .github
-# edit a file under .github/ (not one of the four synced from Moraph Factory: see Overview), then open a pull request
+# edit profile/README.md or a file under .github/ (not one of the four synced from Moraph Factory: see Overview), then open a pull request
 ```
 
 There is nothing to install or build. No environment variables or secrets.
 
 ## Deployment
 
-Changes take effect as soon as they reach `main`: the default templates apply to every repository without its own. This repository must stay **public** for GitHub to use it. A repository with its own `.github/ISSUE_TEMPLATE/` folder or pull request template uses those instead.
+Changes take effect as soon as they reach `main`: the default templates apply to every repository without its own, and the organization page shows `profile/README.md`. This repository must stay **public** for GitHub to use it. A repository with its own `.github/ISSUE_TEMPLATE/` folder or pull request template uses those instead.
 
 ## Related repositories
 
