@@ -64,16 +64,7 @@ Changes take effect as soon as they reach `main`: the default templates apply to
 
 ## Security
 
-Please do not report a vulnerability in a public issue. Report it privately:
-
-- Follow the Moraph vulnerability reporting policy: https://trust.moraph.com/vulnerability-reporting
-- Or email **security@moraph.com** (as published in https://www.moraph.com/.well-known/security.txt)
-- The affected repository, component and version or commit
-- A description of the issue and its potential impact
-- Step-by-step instructions to reproduce, including any proof-of-concept code
-- Any suggested mitigation
-
-The full policy is [SECURITY.md](SECURITY.md).
+Report vulnerabilities privately: see [SECURITY.md](SECURITY.md).
 
 ## License / ownership
 
