@@ -17,7 +17,7 @@ The organization has no profile yet (`profile/README.md`), so its GitHub page sh
 - Default issue templates, each setting an organization issue type (Initiative > Epic > Feature / Task / Bug):
   - **Bug** (type Bug), **Work item** and **Decision needed** (type Task): Markdown templates.
   - **Feature request** (type Feature), **Epic** and **Initiative**: issue forms (YAML).
-- Issue chooser links (`config.yml`): Report a security vulnerability (https://trust.moraph.com/vulnerability-reporting); Moraph support (https://support.moraph.com); Contact Moraph (https://www.moraph.com/contact); Moraph website (https://www.moraph.com). Blank issues are allowed.
+- Issue chooser links (`config.yml`): Report a security vulnerability (https://trust.moraph.com/vulnerability-reporting); Moraph support (https://support.moraph.com); Contact Moraph (https://www.moraph.com/contact); Moraph website (https://www.moraph.com). Blank issues are off (`blank_issues_enabled: false`), so people start from a template and answer its questions; use **Work item** when nothing else fits. Issues opened through the API are not affected.
 - Default pull request template (`.github/pull_request_template.md`).
 - Organization security policy (`SECURITY.md`), the default for every repository without its own.
 - Organization support page (`SUPPORT.md`): the "Get support" link on issue pages, pointing to Moraph support (https://support.moraph.com) and Contact Moraph (https://www.moraph.com/contact). The default for every repository without its own.
@@ -30,7 +30,7 @@ Markdown, Markdown issue templates and GitHub issue-form YAML. No build or runti
 
 ```
 .github/ISSUE_TEMPLATE/bug.md               Bug template (type Bug); synced from Moraph Factory
-.github/ISSUE_TEMPLATE/config.yml           issue chooser: blank issues allowed; contact links
+.github/ISSUE_TEMPLATE/config.yml           issue chooser: blank issues off; contact links
 .github/ISSUE_TEMPLATE/decision-needed.md   Decision needed template (type Task); synced from Moraph Factory
 .github/ISSUE_TEMPLATE/epic.yml             Epic form (type Epic)
 .github/ISSUE_TEMPLATE/feature.yml          Feature request form (type Feature)
