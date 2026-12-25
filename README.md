@@ -6,7 +6,7 @@ The default issue templates and pull request template for every [trader-os](http
 
 The special `.github` repository of the [trader-os](https://github.com/trader-os) organization. GitHub reads it in one way:
 
-- Files under `.github/` and `SECURITY.md` are the **defaults** for every repository in the organization that has no files of its own: issue templates, the pull request template and the security policy.
+- Files under `.github/`, `SECURITY.md` and `SUPPORT.md` are the **defaults** for every repository in the organization that has no files of its own: issue templates, the pull request template, the security policy and the support page.
 
 The organization has no profile yet (`profile/README.md`), so its GitHub page shows only its repositories.
 
@@ -18,6 +18,7 @@ The organization has no profile yet (`profile/README.md`), so its GitHub page sh
 - Issue chooser links (`config.yml`): Report a security vulnerability (https://trust.moraph.com/vulnerability-reporting); Moraph support (https://support.moraph.com); Contact Moraph (https://www.moraph.com/contact); Moraph website (https://www.moraph.com). Blank issues are allowed.
 - Default pull request template (`.github/pull_request_template.md`).
 - Organization security policy (`SECURITY.md`), the default for every repository without its own.
+- Organization support page (`SUPPORT.md`): the "Get support" link on issue pages, pointing to Moraph support (https://support.moraph.com) and Contact Moraph (https://www.moraph.com/contact). The default for every repository without its own.
 
 ## Tech stack
 
@@ -36,6 +37,7 @@ Markdown, Markdown issue templates and GitHub issue-form YAML. No build or runti
 .github/pull_request_template.md            default pull request template
 README.md                                   this file
 SECURITY.md                                 organization security policy (the default for every repository)
+SUPPORT.md                                  organization support page (the default for every repository)
 ```
 
 ## Getting started
