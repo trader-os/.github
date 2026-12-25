@@ -79,8 +79,6 @@ What Moraph Factory's agents are working on in this repository, refreshed automa
 
 **In progress**
 
-- [Point the README's security section at SECURITY.md instead of copying it](https://github.com/trader-os/.github/issues/16) (in progress)
-- [Decide whether to turn off blank issues for trader-os](https://github.com/trader-os/.github/issues/17) (in progress)
-- [Stop the public issue and pull request templates linking to a private page](https://github.com/trader-os/.github/issues/13) (in progress)
+- [Cloud team · Lander: land the open pull requests of trader-os/.github](https://github.com/trader-os/.github/issues/20) (blocked)
 
 <!-- /factory:current-work -->
