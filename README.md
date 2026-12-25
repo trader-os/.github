@@ -8,6 +8,8 @@ The special `.github` repository of the [trader-os](https://github.com/trader-os
 
 - Files under `.github/`, `SECURITY.md` and `SUPPORT.md` are the **defaults** for every repository in the organization that has no files of its own: issue templates, the pull request template, the security policy and the support page.
 
+**Synced from Moraph Factory.** `.github/ISSUE_TEMPLATE/bug.md`, `work-item.md`, `decision-needed.md` and `.github/pull_request_template.md` are overwritten at each sync by `scripts/org-templates.mjs` in [moraph-com/factory](https://github.com/moraph-com/factory): change them there, not here, or the edit is lost. The issue forms (`epic.yml`, `feature.yml`, `initiative.yml`), `config.yml` and `SECURITY.md` are maintained in this repository.
+
 The organization has no profile yet (`profile/README.md`), so its GitHub page shows only its repositories.
 
 ## Features
@@ -27,14 +29,14 @@ Markdown, Markdown issue templates and GitHub issue-form YAML. No build or runti
 ## Repository structure
 
 ```
-.github/ISSUE_TEMPLATE/bug.md               Bug template (type Bug)
+.github/ISSUE_TEMPLATE/bug.md               Bug template (type Bug); synced from Moraph Factory
 .github/ISSUE_TEMPLATE/config.yml           issue chooser: blank issues allowed; contact links
-.github/ISSUE_TEMPLATE/decision-needed.md   Decision needed template (type Task)
+.github/ISSUE_TEMPLATE/decision-needed.md   Decision needed template (type Task); synced from Moraph Factory
 .github/ISSUE_TEMPLATE/epic.yml             Epic form (type Epic)
 .github/ISSUE_TEMPLATE/feature.yml          Feature request form (type Feature)
 .github/ISSUE_TEMPLATE/initiative.yml       Initiative form (type Initiative)
-.github/ISSUE_TEMPLATE/work-item.md         Work item template (type Task)
-.github/pull_request_template.md            default pull request template
+.github/ISSUE_TEMPLATE/work-item.md         Work item template (type Task); synced from Moraph Factory
+.github/pull_request_template.md            default pull request template; synced from Moraph Factory
 README.md                                   this file
 SECURITY.md                                 organization security policy (the default for every repository)
 SUPPORT.md                                  organization support page (the default for every repository)
@@ -47,7 +49,7 @@ Prerequisites: write access to `trader-os/.github` and the GitHub CLI (`gh`) or 
 ```sh
 gh repo clone trader-os/.github
 cd .github
-# edit a file under .github/, then open a pull request
+# edit a file under .github/ (not one of the four synced from Moraph Factory: see Overview), then open a pull request
 ```
 
 There is nothing to install or build. No environment variables or secrets.
