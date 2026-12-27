@@ -3,6 +3,7 @@ name: Bug
 about: Something is broken. Say what people experience, how many, since when, and whether money or data was lost.
 title: ""
 type: Bug
+labels: [needs-triage]
 ---
 
 <!-- Title: the symptom in plain words ("Customers are charged twice when…"), under about 80 characters. Do not
