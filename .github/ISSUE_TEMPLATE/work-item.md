@@ -3,6 +3,7 @@ name: Work item
 about: One piece of work with a clear finish line, written so a business reader understands it cold.
 title: ""
 type: Task
+labels: [needs-triage]
 ---
 
 <!-- Title: the outcome or problem in plain words, under about 80 characters, starting with a verb (Stop, Add, Make,
