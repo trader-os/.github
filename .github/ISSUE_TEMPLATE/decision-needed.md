@@ -3,6 +3,7 @@ name: Decision needed
 about: A person must choose. One clear question, the options with their cost, a recommendation, a deadline and a default.
 title: "Decide "
 type: Task
+labels: [needs-triage]
 ---
 
 <!-- Title: "Decide whether…" or "Decide which…", in plain words. Write it so the person can answer in one word.
