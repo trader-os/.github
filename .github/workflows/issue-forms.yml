@@ -1,0 +1,37 @@
+name: Issue forms
+
+# A broken issue form silently drops out of the issue chooser for every
+# trader-os repository. This check fails the pull request instead.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --disable-pip-version-check pyyaml==6.0.2
+      - name: Check the issue templates
+        run: python .github/scripts/check_issue_forms.py .github/ISSUE_TEMPLATE
+      - name: Check the checker still catches a broken form
+        run: |
+          set -u
+          broken="$RUNNER_TEMP/broken"
+          mkdir -p "$broken"
+          cp .github/ISSUE_TEMPLATE/feature.yml "$broken/"
+          sed -i 's/^type: Feature$/type: Story/; s/^description:/descripton:/' "$broken/feature.yml"
+          if python .github/scripts/check_issue_forms.py "$broken"; then
+            echo "::error::the checker passed a deliberately broken form"
+            exit 1
+          fi
+          echo "The broken form was rejected, as it should be."
