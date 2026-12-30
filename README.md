@@ -75,10 +75,8 @@ Proprietary. All rights reserved.
 
 ## Current work
 
-What Moraph Factory's agents are working on in this repository, refreshed automatically (2026-12-25). Each issue holds the detail.
+What Moraph Factory's agents are working on in this repository, refreshed automatically (2026-12-30). Each issue holds the detail.
 
-**In progress**
-
-- [Cloud team · Lander: land the open pull requests of trader-os/.github](https://github.com/trader-os/.github/issues/20) (blocked)
+Nothing is in progress right now.
 
 <!-- /factory:current-work -->
