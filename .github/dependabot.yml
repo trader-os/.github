@@ -1,0 +1,10 @@
+# Proposes newer versions of the actions the workflows pin by commit (the actions in issue-forms.yml), and their
+# security fixes. Dependabot keeps the commit pin and updates the version comment after it.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
