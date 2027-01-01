@@ -9,7 +9,7 @@ The special `.github` repository of the [trader-os](https://github.com/trader-os
 - Files under `.github/`, `SECURITY.md` and `SUPPORT.md` are the **defaults** for every repository in the organization that has no files of its own: issue templates, the pull request template, the security policy and the support page.
 - `profile/README.md` is the **organization profile**, shown at the top of https://github.com/trader-os.
 
-**Synced from Moraph Factory.** `.github/ISSUE_TEMPLATE/bug.md`, `work-item.md`, `decision-needed.md` and `.github/pull_request_template.md` are overwritten at each sync by `scripts/org-templates.mjs` in [moraph-com/factory](https://github.com/moraph-com/factory): change them there, not here, or the edit is lost. The issue forms (`epic.yml`, `feature.yml`, `initiative.yml`), `config.yml` and `SECURITY.md` are maintained in this repository.
+**Synced from Moraph Factory.** `.github/ISSUE_TEMPLATE/bug.md`, `work-item.md`, `decision-needed.md` and `.github/pull_request_template.md` are overwritten at each sync by `scripts/org-templates.mjs` in [moraph-com/factory](https://github.com/moraph-com/factory): change them there, not here, or the edit is lost. The issue forms (`epic.yml`, `feature.yml`, `initiative.yml`), `config.yml` and `SECURITY.md` are maintained in this repository, with two exceptions the same sync writes: the **Target quarter** list of `initiative.yml` is written by Moraph Factory each quarter (it starts at the current quarter) and must not be edited by hand, and the `labels: [needs-triage]` line of each template and form is added by Moraph Factory. An edit to either here is lost at the next sync.
 
 ## Features
 
@@ -34,7 +34,7 @@ Markdown, Markdown issue templates and GitHub issue-form YAML. No build or runti
 .github/ISSUE_TEMPLATE/decision-needed.md   Decision needed template (type Task); synced from Moraph Factory
 .github/ISSUE_TEMPLATE/epic.yml             Epic form (type Epic)
 .github/ISSUE_TEMPLATE/feature.yml          Feature request form (type Feature)
-.github/ISSUE_TEMPLATE/initiative.yml       Initiative form (type Initiative)
+.github/ISSUE_TEMPLATE/initiative.yml       Initiative form (type Initiative); Target quarter list written by Moraph Factory
 .github/ISSUE_TEMPLATE/work-item.md         Work item template (type Task); synced from Moraph Factory
 .github/pull_request_template.md            default pull request template; synced from Moraph Factory
 profile/README.md                           organization profile, shown on https://github.com/trader-os
