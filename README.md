@@ -24,7 +24,7 @@ The special `.github` repository of the [trader-os](https://github.com/trader-os
 
 ## Tech stack
 
-Markdown, Markdown issue templates and GitHub issue-form YAML. No build or runtime.
+Markdown, Markdown issue templates and GitHub issue-form YAML. No build or runtime. One check in Python 3 with PyYAML (`.github/scripts/check_issue_forms.py`) validates the issue templates; the **Issue forms** workflow runs it on every pull request and push to `main`.
 
 ## Repository structure
 
@@ -37,6 +37,8 @@ Markdown, Markdown issue templates and GitHub issue-form YAML. No build or runti
 .github/ISSUE_TEMPLATE/initiative.yml       Initiative form (type Initiative)
 .github/ISSUE_TEMPLATE/work-item.md         Work item template (type Task); synced from Moraph Factory
 .github/pull_request_template.md            default pull request template; synced from Moraph Factory
+.github/scripts/check_issue_forms.py        issue template check: forms, config.yml and Markdown front matter
+.github/workflows/issue-forms.yml           Issue forms workflow: runs the check on pull requests and pushes to main
 profile/README.md                           organization profile, shown on https://github.com/trader-os
 README.md                                   this file
 SECURITY.md                                 organization security policy (the default for every repository)
@@ -50,10 +52,19 @@ Prerequisites: write access to `trader-os/.github` and the GitHub CLI (`gh`) or 
 ```sh
 gh repo clone trader-os/.github
 cd .github
-# edit profile/README.md or a file under .github/ (not one of the four synced from Moraph Factory: see Overview), then open a pull request
+# edit profile/README.md or a file under .github/ (not one of the four synced from Moraph Factory: see Overview)
 ```
 
-There is nothing to install or build. No environment variables or secrets.
+Before opening a pull request that touches `.github/ISSUE_TEMPLATE/`, run the issue template check (Python 3):
+
+```sh
+pip install pyyaml==6.0.2
+python .github/scripts/check_issue_forms.py .github/ISSUE_TEMPLATE
+```
+
+It prints `All 7 issue template file(s) are valid.` and exits 0, or names each broken file and exits 1. GitHub drops a broken form from the issue chooser of every trader-os repository without warning, so fix any error before you push. The same check runs in the **Issue forms** workflow on the pull request.
+
+Nothing else to install or build. No environment variables or secrets.
 
 ## Deployment
 
