@@ -75,8 +75,10 @@ Proprietary. All rights reserved.
 
 ## Current work
 
-What Moraph Factory's agents are working on in this repository, refreshed automatically (2026-12-30). Each issue holds the detail.
+What Moraph Factory's agents are working on in this repository, refreshed automatically (2027-01-01). Each issue holds the detail.
 
-Nothing is in progress right now.
+**In progress**
+
+- [Make the issue form check required before anything merges into main](https://github.com/trader-os/.github/issues/36) (blocked)
 
 <!-- /factory:current-work -->
