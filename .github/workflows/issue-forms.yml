@@ -23,15 +23,5 @@ jobs:
       - run: pip install --disable-pip-version-check pyyaml==6.0.2
       - name: Check the issue templates
         run: python .github/scripts/check_issue_forms.py .github/ISSUE_TEMPLATE
-      - name: Check the checker still catches a broken form
-        run: |
-          set -u
-          broken="$RUNNER_TEMP/broken"
-          mkdir -p "$broken"
-          cp .github/ISSUE_TEMPLATE/feature.yml "$broken/"
-          sed -i 's/^type: Feature$/type: Story/; s/^description:/descripton:/' "$broken/feature.yml"
-          if python .github/scripts/check_issue_forms.py "$broken"; then
-            echo "::error::the checker passed a deliberately broken form"
-            exit 1
-          fi
-          echo "The broken form was rejected, as it should be."
+      - name: Test the checker
+        run: python -m unittest discover -s .github/scripts -p 'test_*.py' -v
